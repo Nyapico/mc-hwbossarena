@@ -1,0 +1,980 @@
+# 調整値。技は開始時の写しを最後まで使います。
+# 時間はキー末尾の ticks / frames / ms / seconds、割合は0〜1、ダメージはHP。
+# 女王の武器倍率はbosses.queen.gimmicks.moonに設定します。
+config-version: 1
+arena:
+  world: arena
+  radius: 80
+countdown:
+  seconds: 300
+  gui-timeout-ticks: 600
+  party-request-ticks: 1200
+common:
+  # 11-08 ボス戦の光の粒の全体倍率（0〜1。女王・大王の jar の演出と MM/Skript 経由の particle コマンド）
+  particle-scale: 0.35
+  # 11-07 DomCore の無い台で再現する守護天使（DomCore の既定と同じ）
+  guardian-angel:
+    cooldown-seconds: 300
+    invulnerable-seconds: 3
+  # 魔法系の武器（STAFF など）を持ったプレイヤーが唱えた MythicMobs の技が、戦闘中のボスに当たったときの倍率（11-06）
+  player-skill-boss-multiplier: 3.0
+  true-damage-reduction:
+    hwpot_dr22: 0.78
+    hwpot_dr15: 0.85
+  fight:
+    release-timeout-ms: 45000
+    wipe-grace-ms: 15000
+    wipe-delay-ticks: 60
+  ghost:
+    placement-attempts: 30
+    spawn-radius: 57.0
+    max-fragments: 10
+    extra-fragments: 2
+    pickup-radius: 1.6
+    collect-seconds: 30.0
+    required-fragments: 5
+    revive-hp-ratio: 0.3
+    resistance-ticks: 60
+    weakness-ticks: 200
+    help-radius: 2.0
+    help-seconds: 3.0
+    resistance-amplifier: 4
+    weakness-amplifier: 1
+  revive:
+    players-tier4: 21
+    interval-tier4-seconds: 90.0
+    players-tier3: 11
+    interval-tier3-seconds: 120.0
+    players-tier2: 6
+    interval-tier2-seconds: 180.0
+    interval-tier1-seconds: 240.0
+    dead-high-ratio: 0.4
+    dead-high-multiplier: 0.5
+    dead-low-ratio: 0.2
+    dead-low-multiplier: 0.75
+    min-interval-seconds: 60.0
+    # 11-09 1人あたり蘇生円で復活できる回数（元は 1 回）
+    max-per-player: 2
+    placement-attempts: 120
+    spawn-radius: 60.0
+    frames: 240
+    radius: 4.5
+    ghost-speedup-ratio: 0.5
+    required-stay-frames: 48
+    king-call-range: 10.0
+    king-call-radius: 6.0
+    frame-ticks: 5
+    resistance-ticks: 60
+    resistance-amplifier: 4
+king:
+  hp:
+    count-radius: 80
+    # 11-09 DomCore 導入に合わせて全体を 1.3 倍（元の値は git の d021843 以前）
+    by-players:
+    - 7566
+    - 9672
+    - 11856
+    - 14196
+    - 16380
+    - 18018
+    - 19500
+    - 20904
+    - 22074
+    - 23244
+    - 24258
+    - 25116
+    - 25896
+    - 26598
+    - 27222
+    - 27924
+    - 28392
+    - 28938
+    - 29328
+    - 29718
+    - 30030
+    - 30420
+    - 30654
+    - 30810
+    - 31122
+    - 31278
+    - 31434
+    - 31668
+    - 31824
+    - 31902
+    - 32136
+    - 32136
+    - 32214
+    - 32448
+    - 32448
+    - 32526
+    - 32604
+    - 32682
+    - 32682
+    - 32682
+    - 32760
+    - 32838
+    - 32838
+    - 32838
+    - 32916
+    - 32916
+    - 32916
+    - 32916
+    - 32916
+    - 32916
+    - 33072
+    - 33072
+    - 33072
+    - 33072
+    - 33072
+    - 33150
+    - 33150
+    - 33150
+    - 33150
+    - 33150
+  phases:
+  - 0.66
+  - 0.33
+  autopick:
+    weights:
+      LifeField: 4
+      Souls: 1
+      HideStart: 1
+      Turrets: 1
+      GhostFire: 2
+      Share: 4
+      Fissure: 1
+      Drain: 3
+      Minions: 1
+      Blast: 4
+      Laser: 2
+      Swap: 1
+      Mark: 1
+      Split: 2
+      Meteor: 4
+      Chain2: 4
+      Chain3: 4
+      Shield: 0
+    wait-ticks:
+      LifeField: 900
+      Souls: 800
+      HideStart: 560
+      Turrets: 640
+      GhostFire: 640
+      Share: 700
+      Fissure: 420
+      Drain: 700
+      Minions: 840
+      Blast: 780
+      Laser: 700
+      Swap: 560
+      Mark: 480
+      Split: 700
+      Meteor: 640
+      Chain2: 840
+      Chain3: 720
+      Shield: 700
+  shelter:
+    thresholds:
+    - 0.7
+    - 0.4
+    - 0.1
+    walls: 1
+    charge-seconds: 9
+    burn:
+      hits: 10
+      interval-ticks: 10
+      max-hp-ratio: 0.4
+    ghost-guard:
+      range: 3.0
+      ratio: 0.2
+    wall:
+      edge-min: 47
+      edge-max: 77
+      fallback-edge: 60
+      edge-offset: 7
+      half-width: 3.5
+      height: 4
+      second-angle-min: 120
+      second-angle-max: 240
+  blast:
+    charge-frames: 24
+    frame-ticks: 5
+    radius: 30.0
+    center-damage: 150.0
+  chain:
+    status-ms: 21000
+    duration-ticks: 400
+    frames: 80
+    max-distance: 12.0
+    hit-cooldown-frames: 4
+    max-hp-ratio: 0.3
+    pull-max: 3.0
+    pull-per-distance: 0.1
+    pull-y: 0.45
+    frame-ticks: 5
+  chainhit:
+    cooldown-ms: 1000
+    max-jumps: 6
+    range: 5.0
+    multiplier: 0.95
+    jump-ticks: 2
+  drain:
+    frames: 20
+    range: 20.0
+    hit-interval-frames: 4
+    damage: 2.0
+    heal-max-hp-ratio: 0.002
+    frame-ticks: 5
+  fissure:
+    lines: 5
+    angle-step-degrees: 30.0
+    warning-frames: 6
+    length: 27.0
+    hit-radius: 0.9
+    hit-height: 2.5
+    damage: 18.0
+    knockback-y: 1.1
+    frame-ticks: 5
+  grab:
+    range: 16.0
+    hold-frames: 15
+    frame-ticks: 2
+    throw-speed: 4.0
+    throw-y: 1.3
+    current-hp-ratio: 0.25
+    damage: 8.0
+    hold-distance: 1.5
+    hold-height: 2.5
+  ghostfire:
+    glow-ticks: 220
+    frames: 40
+    pass-range: 1.5
+    return-cooldown-frames: 4
+    holder-max-hp-ratio: 0.5
+    blast-radius: 5.0
+    damage: 10.0
+    frame-ticks: 5
+    pass-cooldown-frames: 1
+  share:
+    radius: 7.0
+    frames: 36
+    solo-damage: 30.0
+    total-damage: 60.0
+    frame-ticks: 5
+  lifefield:
+    placement-attempts: 200
+    circles: 3
+    min-radius: 10.0
+    max-radius: 40.0
+    min-spacing: 9.0
+    warning-frames: 20
+    safe-radius: 4.0
+    large-party-players: 12
+    large-party-heal-multiplier: 0.3333333333333333
+    max-hp-ratio: 0.2
+    heal-per-player-ratio: 0.015
+    heal-cap-ratio: 0.075
+    frame-ticks: 5
+    floor-timeout-ms: 20000
+  mark:
+    status-ms: 7000
+    player-divisor: 4
+    glow-ticks: 120
+    warning-frames: 12
+    radius: 5.0
+    min-damage: 10.0
+    max-hp-ratio: 0.3
+    frame-ticks: 10
+  meteor:
+    count: 4
+    placement-attempts: 40
+    spawn-radius: 40.0
+    spawn-interval-ticks: 10
+    spawn-height: 110
+    floor-search-min-y: 40
+    fall-frames: 30
+    impact-radius: 5.0
+    damage: 15.0
+    jump-ticks: 120
+    wave-radius: 33
+    wave-interval-ticks: 2
+    fall-frame-ticks: 1
+    wave-hit-height: 1.5
+    wave-hit-front: 0.6
+    wave-hit-back: 1.4
+    jump-amplifier: 2
+  laser:
+    points: 50
+    point-attempts: 800
+    min-radius: 2.0
+    max-radius: 53.0
+    cycles: 5
+    lines: 20
+    line-attempts: 600
+    min-length: 5.0
+    max-length: 23.0
+    frames: 12
+    warning-frames: 3
+    hit-cooldown-ms: 1000
+    damage: 10.0
+    frame-ticks: 5
+    hit-radius: 0.9
+    min-height: 0.6
+    max-height: 2.6
+    player-height: 0.9
+  midnight:
+    players-per-light: 2
+    min-radius: 13.0
+    max-radius: 30.0
+    darkness-ticks: 280
+    scan-frames: 100
+    warning-ticks: 238
+    safe-radius: 4.0
+    capacity: 2
+    frame-ticks: 5
+    angle-jitter-degrees: 25.0
+    aftermath-darkness-ticks: 60
+  shield:
+    frames: 12
+    normal-ratio: 0.15
+    true-ratio: 0.035
+    own-ratio: 0.2
+    frame-ticks: 5
+  souls:
+    placement-attempts: 40
+    spawn-radius: 20.0
+    flying-count: 3
+    ground-count: 4
+    frames: 140
+    heal-range: 2.5
+    heal: 150.0
+    flying-step: 0.25
+    ground-step: 0.3
+    flying-height: 6.0
+    catch-radius: 1.2
+    catch-damage: 8.0
+    ghost-catch-radius: 1.6
+    frame-ticks: 2
+    angle-jitter-degrees: 25.0
+  split:
+    hide-height: 40.0
+    damage-transfer: 0.4
+  swap:
+    count: 10
+    interval-ticks: 2
+  turret:
+    per-cast: 3
+    max-count: 5
+    placement-attempts: 8
+    min-radius: 10.0
+    max-radius: 20.0
+    arena-radius: 63.0
+    height: 8.0
+    aim-tag-ticks: 4
+    angle-step-degrees: 120.0
+    angle-jitter-degrees: 20.0
+    beam-ratio: 0.5
+  uplift:
+    radius: 7.0
+    pull-speed: 0.17
+    pull-y: 0.35
+    launch-delay-ticks: 8
+    launch-y: 2.0
+    explode-delay-ticks: 21
+    explode-height: 20.0
+    damage: 18.0
+    knockback: 0.8
+    nofall-ticks: 100
+    knockback-y: 0.2
+queen:
+  damage-taken-scale: 1.0
+  # 11-12 熟練補正（11-13 改）。参加者の女王の本番討伐数の「上位半分の平均」avg と neutral-kills の差 x で決める。
+  #   x ≥ 0: 体力 +hp-per-kill×x、全ダメージ +damage-per-kill×x（割合）、被弾ごとの確定ダメージ +true-per-kill×x（定数・同じ tick は 1 回）、
+  #          魔弾・氷槍の 1 回の数 +floor(summon-per-kill×x)。どれも上限つき（11-13 に 11-12 の 4 割へ。平均 15 回で上限）
+  #   x < 0: 体力 -weak-hp-per-kill×|x|、全ダメージ -weak-damage-per-kill×|x|（上限つき）。確定は足さない。平均 weak-summon-below 未満は召喚数 -weak-summon
+  veteran:
+    neutral-kills: 5
+    hp-per-kill: 0.018
+    hp-max: 0.18
+    damage-per-kill: 0.009
+    damage-max: 0.09
+    true-per-kill: 0.06
+    true-max: 0.6
+    summon-per-kill: 0.1
+    summon-max: 1
+    weak-hp-per-kill: 0.05
+    weak-hp-max: 0.25
+    weak-damage-per-kill: 0.03
+    weak-damage-max: 0.15
+    # 平均がこの回数未満なら魔弾・氷槍の 1 回の数を weak-summon 減らす（最低 1。11-13）
+    weak-summon-below: 2.5
+    weak-summon: 1
+    # 開始時に参加者へ補正を知らせるか（11-12 ちいかわ「告知はいらない」）
+    announce: false
+  hp:
+    count-radius: 120
+    # 11-09 DomCore 導入に合わせて全体を 1.3 倍（元の値は git の d021843 以前）
+    # 11-09 夜 女王だけさらに 1.2 倍（月・落ちた月の体力は女王の最大体力に比例するので一緒に 1.2 倍になる）
+    by-players:
+    - 7218
+    - 9644
+    - 12161
+    - 14856
+    - 17372
+    - 19260
+    - 20966
+    - 22584
+    - 23932
+    - 25279
+    - 26448
+    - 27436
+    - 28334
+    - 29144
+    - 29862
+    - 30671
+    - 31210
+    - 31840
+    - 32288
+    - 32738
+    - 33097
+    - 33546
+    - 33816
+    - 33996
+    - 34355
+    - 34535
+    - 34715
+    - 34985
+    - 35164
+    - 35252
+    - 35522
+    - 35522
+    - 35614
+    - 35884
+    - 35884
+    - 35972
+    - 36062
+    - 36151
+    - 36151
+    - 36151
+    - 36242
+    - 36332
+    - 36332
+    - 36332
+    - 36421
+    - 36421
+    - 36421
+    - 36421
+    - 36421
+    - 36421
+    - 36601
+    - 36601
+    - 36601
+    - 36601
+    - 36601
+    - 36691
+    - 36691
+    - 36691
+    - 36691
+    - 36691
+  phases:
+  - 0.66
+  - 0.33
+  mirror:
+    reflect: 0.5
+    # 11-09 反射の扇を ±60 → ±45 度。振り向きは 4.5 度/tick（1 秒で 90 度）
+    half-angle: 45.0
+    turn-deg-per-tick: 4.5
+    # 11-09 鏡の耐久。反射した攻撃の与ダメージで削れ、0 で break-seconds 秒消えて満タンで張り直す。毎秒 regen-per-second 回復。ボスバーは出さない
+    hp: 300.0
+    break-seconds: 20.0
+    regen-per-second: 5.0
+  cast:
+    ticks: 120
+    break-ratio: 0.02
+  mark:
+    base: 18.72
+    per-player: 5.616
+    radius: 4.0
+bosses:
+  king:
+    # 呼び鈴の選択画面に表示するか（手鏡からの直接呼出しには影響しない）
+    selectable: true
+    mob: HW_PumpkinKing
+    name: カボチャ大王
+    short: 大王
+    entity: WITHER_SKELETON
+    center:
+    - 0.5
+    - 65
+    - -85.5
+    cleanup:
+    - HW_PumpkinKing
+    - HW_KingLantern
+    - HW_KingDecoy
+    - HW_SafeLight
+    - HW_ArenaCenter
+    - HW_KingTurret
+    - HW_KingTurretBeam
+    - HW_KingClone
+    - HW_KingMinionZombie
+    - HW_KingMinionGhost
+  queen:
+    selectable: true
+    gimmicks:
+      judgement:
+        cycle-seconds: 120
+        rounds: 6
+        count: 8
+        radius: 3
+        min-spacing: 12
+        max-radius: 54
+        wall-margin: 8
+        placement-attempts: 240
+        warning-ticks: 95
+        after-ticks: 20
+        damage-ratio: 0.5
+        beam-height: 12
+        beam-thickness: 0.35
+      # 11-09 夜 1.5 → 1.8（全体の攻撃力 1.2 倍）
+      damage-scale: 1.8
+      melee:
+        range: 2.5
+        interval-ticks: 20
+        damage: 14
+        true-bonus: 2
+        # 11-07 月が壊れている間の通常攻撃（damage は damage-scale を掛けない最終値）
+        moon-down:
+          # 11-09 夜 13 → 15.6（damage-scale が掛からないので個別に 1.2 倍）
+          damage: 15.6
+          true-bonus: 2
+          curse: 1
+          splash-ratio: 0.3
+          splash-radius: 4
+      mark:
+        true-bonus: 3
+      erosion:
+        # 11-07 技ごとに付くレベル。1レベルで最大体力 -per-level-health。未掲載の攻撃は付かない
+        # 追加可能: orb-white/red/cyan/yellow, sand-orb, lance, dark
+        sources: {eye: 3, meteor: 3, rain: 2, staff: 2, moonfall-crystal: 2, orb-purple: 3, lance-crawler: 3}
+        # これより下には減らさない（20 = ハート1列）
+        min-max-health: 20
+        per-level-health: 1
+        max-stacks: 100
+        # 付いたぶんは、付いてからこの秒数で消える（攻撃ごとに別々に）
+        duration-seconds: 15
+        # 刺さった氷槍を壊した人（最後の一撃）から戻すレベル
+        lance-break-levels: 1
+      eclipse:
+        max-health-ratio: 0.40
+      scorch:
+        radius: 3
+        base-ratio: 0.02
+        per-player-ratio: 0.01
+        max-ratio: 0.05
+      armor:
+        window-seconds: 5
+        threshold-ratio: 0.05
+        duration-seconds: 6
+        melee-reduction: 0.6
+        cooldown-seconds: 10
+      # 11-07 偏りの耐性（案1）: 直近 window の与ダメージで一方の割合が threshold を超えた分だけ、その種類を最大 max 軽減
+      resist:
+        window-seconds: 20
+        threshold: 0.85
+        max: 0.25
+        min-window-ratio: 0.005
+        log-interval-seconds: 5
+      range: 192
+      curse:
+        max-stacks: 20
+        stacks-per-hit: 1
+        damage-per-stack: 0.03
+        decay-delay-seconds: 3
+        decay-interval-seconds: 2
+        star-reduction: 10
+      staff-strike:
+        range: 4
+        interval-ticks: 30
+        warning-ticks: 6
+        angle: 90
+        damage: 10
+        true-bonus: 2
+        knockback: 1.2
+        knockback-y: 0.35
+      counter-ring:
+        hits: 8
+        window-seconds: 3
+        warning-seconds: 0.8
+        radius: 5
+        damage: 14
+        cooldown-seconds: 8
+        knockback: 1.5
+        knockback-y: 0.5
+        slow-seconds: 2
+      counter-blade:
+        presence-seconds: 2
+        warning-seconds: 1
+        radius: 5
+        damage: 12
+        cooldown-seconds: 6
+        sweep-seconds: 0.5
+      share:
+        period-seconds: 40
+        radius: 4
+        full-warning-seconds: 5
+        new-warning-seconds: 6
+        full-damage: 60
+        new-damage: 18
+      pillar:
+        period-seconds: 120
+        radius: 55
+        count: 3
+        height: 12
+        duration-seconds: 8
+        beam-width: 1
+        hit-interval-ticks: 10
+        block-damage: 4
+        full-ratio: 0.5
+        fail-max-health-ratio: 0.10
+        heal-max-health: 0.001
+      shadow:
+        period-seconds: 45
+        count: 3
+        scale: 0.8
+        health: 40
+        speed: 4
+        trigger-radius: 1.5
+        blast-radius: 3
+        damage: 20
+        lifetime-seconds: 12
+      dawn:
+        start-seconds: 600
+        step-seconds: 60
+        damage-per-step: 0.1
+      thread:
+        # 11-08 星の糸は不具合のため一時停止（周期を事実上無限に。戻すときは 50）
+        period-seconds: 999999
+        duration-seconds: 10
+        range-seconds: 2
+        hit-interval-ticks: 10
+        damage: 6
+        ranges: ['8-15', '12-20', '5-11', '10-17', '7-13']
+      moonfall:
+        threshold: 0.5
+        warning-seconds: 1.5
+        fall-seconds: 1.5
+        # 11-07 時間では帰らない（duration-seconds は使わない）。落ちた月の体力＝女王の最大体力 × core-hp-ratio を削り切ると帰る
+        duration-seconds: 30
+        core-hp-ratio: 0.15
+        # 攻撃しなくてもこの秒数で壊れるよう、毎秒 最大体力/秒数 ずつ減る
+        core-decay-seconds: 120
+        # 落ちた直後はプレイヤーからのダメージを 100% 軽減し、この秒数で 0% までなだらかに下げる
+        core-shield-seconds: 30
+        return-seconds: 1.5
+        stun-seconds: 5
+        floor-clearance: 0.05
+        spin-deg-per-sec: 180
+        # 11-09 8 → 6 本
+        beam-count: 6
+        beam-length: 100
+        beam-thickness: 1
+        # 11-09 ビームの回転を半分に（元 30）
+        beam-deg-per-sec: 15
+        beam-hit-radius: 0.7
+        beam-height: 1.4
+        # 11-07 床＋beam-hit-above 以上の高い所（壁の出っ張り）にいる人には、上下 beam-hit-vertical の幅で当てる。床近くはジャンプで避けられる
+        beam-hit-above: 4
+        beam-hit-vertical: 40
+        beam-hit-interval-ticks: 10
+        beam-damage: 6
+        beam:
+          # 11-07 防具無視＝元の最大体力 × true-ratio ＋ true-bonus
+          true-bonus: 4
+          true-ratio: 0.1
+        cube-interval-seconds: 4
+        cube-count: 12
+        cube-angle-step: 10
+        cube-speed: 16
+        cube-damage: 12
+        cube:
+          # 11-07 防具無視＝元の最大体力 × true-ratio ＋ true-bonus（一斉撃ち・渦巻き撃ちの結晶）
+          true-bonus: 3
+          true-ratio: 0.1
+        cube-scale: 0.8
+        # 11-08 結晶の位置を送る間隔（tick）。間は Java 版クライアントが補間する（最大 59）。統合版は補間しないので大きくすると飛び飛びに見える
+        cube-sync-ticks: 4
+        cube-hit-cooldown-ticks: 10
+        cube-hit-radius: 0.4
+        cube-max-distance: 100
+        spiral:
+          burst-ticks: 20
+          # 11-08 発射間隔 2→4 tick（数を半分）・1 発ごとのずれ 1°→2°
+          shot-interval-ticks: 4
+          arms: 3
+          step-degrees: 2
+          rest-ticks: 20
+        star-rain:
+          interval-ticks: 40
+          count-min: 4
+          count-max: 6
+          warning-ticks: 20
+          distance-min: 6
+          distance-max: 55
+          radius: 2
+          damage: 9.36
+        pulse:
+          interval-ticks: 160
+          radius: 12
+          knockback: 1.6
+          knockback-y: 0.45
+          damage: 4
+      moon:
+        new-moon-darkness: true # falseで新月の暗闇を無効化
+        # 11-07 月の体力＝女王の最大体力 × (hp-ratio ＋ 砕かれた回数 × hp-ratio-per-break)
+        hp-ratio: 0.15
+        hp-ratio-per-break: 0.025
+        respawn-seconds: 75
+        # 11-07 月が壊れている間に女王が受けるダメージの倍率（この間は偏りの耐性も効かない）
+        broken-damage-taken: 2.0
+        height: 18.0
+        diameter: 8.0
+        rotation-seconds: 60.0
+        orb:
+          count: 3
+          # 11-07 人数ごとの個数（1人目から・表より多い人数は最後の値）。count / max-alive は使わない
+          count-by-players: [3]
+          max-alive-by-players: [12]
+          orbit-radius-min: 6.0
+          orbit-radius-max: 20.0
+          appear-seconds: 1.5
+          scale: 0.2
+          orbit-seconds: 6.0
+          release-min-seconds: 5.0
+          release-max-seconds: 12.0
+          speed: 14.0
+          turn-rate: 0.09
+          lifetime-seconds: 8.0
+          hit-radius: 0.6
+          damage: 9.36
+          true-bonus: 2
+          cooldown-seconds: 8.0
+          max-alive: 12
+          colors:
+            # 各魔弾で独立抽選。weights は比率（合計0なら白）。全色の基礎ダメージは orb.damage 共通。
+            white:
+              weights: 50.0
+              trail-speed: 0.25
+            red:
+              weights: 12.5
+              radius: 2.5
+              trail-speed: 0.25
+            cyan:
+              weights: 12.5
+              effect-seconds: 3.0
+              effect-amplifier: 1
+              trail-speed: 0.25
+            yellow:
+              weights: 12.5
+              radius: 5.0
+              trail-speed: 0.25
+            purple:
+              weights: 12.5
+              effect-seconds: 4.0
+              effect-amplifier: 0
+              trail-speed: 0.25
+        lance:
+          count: 3
+          # 11-07 人数ごとの本数（1人目から・表より多い人数は最後の値）。count は使わない
+          count-by-players: [3]
+          spawn-radius: 10.0
+          appear-seconds: 1.0
+          scale: 1.4
+          launch-gap-ticks: 20
+          speed-per-tick: 1.5
+          model-length: 1.6
+          stuck-depth: 0.9
+          stuck-seconds: 15.0
+          stuck-hp: 45.0
+          slow-radius: 3.0
+          slow-refresh-ticks: 10
+          hit-radius: 3.0
+          damage: 12.48
+          true-bonus: 2
+          impact-slow-seconds: 3.0
+          slow-seconds: 2.0
+          slow-amplifier: 1
+          cooldown-seconds: 12.0
+          # 11-07 刺さった所から地を這う氷を count 方向へ。当たると月の蝕み（erosion.sources.lance-crawler）＋鈍化
+          crawler:
+            enabled: true
+            count: 4
+            speed: 10.0
+            range: 16.0
+            hit-radius: 0.8
+            slow-seconds: 4.0
+            slow-amplifier: 1
+        meteor:
+          interval-seconds: 10.0
+          count: 3
+          scatter-radius: 6.0
+          min-spacing: 3.0
+          radius: 2.5
+          warning-seconds: 1.5
+          flight-seconds: 0.5
+          scale: 1.2
+          damage: 14.0
+          true-bonus: 3
+        eye:
+          interval-seconds: 12.0
+          radius: 2.0
+          follow-seconds: 3.0
+          delay-seconds: 0.5
+          beam-seconds: 0.4
+          beam-thickness: 0.8
+          damage: 18.0
+          true-bonus: 4
+        ripple:
+          interval-seconds: 15.0
+          warning-seconds: 1.0
+          warning-radius: 2.0
+          radius: 60.0
+          expand-seconds: 6.0
+          band: 1.5
+          damage: 10.0
+          true-bonus: 3
+        blackhole:
+          interval-seconds: 20.0
+          radius: 17.0
+          height-min: 4.0
+          height-max: 14.0
+          max-alive: 3
+          scale: 1.2
+          hp: 100.0
+          pull-radius: 15.0
+          absorb-radius: 0.8
+          bend: 0.2
+          rotation-seconds: 30.0
+        rain:
+          interval-seconds: 4.0
+          max-targets: 2
+          radius: 2.0
+          warning-seconds: 1.2
+          beam-seconds: 0.4
+          beam-thickness: 0.6
+          damage: 9.6
+          true-bonus: 2
+        dark:
+          interval-seconds: 3.0
+          max-targets: 1
+          speed: 12.0
+          scale: 0.6
+          lifetime-seconds: 6.0
+          damage: 9.4
+          true-bonus: 2
+          turn-ratio: 0.08
+          hit-radius: 0.6
+        period-seconds: 30
+        heal-interval-seconds: 1
+        full:
+          magic: 1.0
+          physical: 0.75
+          heal-max-health: 0
+        new:
+          magic: 1.5
+          physical: 1.0
+      sand:
+        period-seconds: 35
+        max-targets: 3
+        radius: 3
+        warning-seconds: 3
+        freeze-seconds: 2
+        orb-count: 3
+        orb-damage: 9.36
+        true-bonus: 2
+        orb-interval-seconds: 0.6
+        orb-speed: 14
+        orb-lifetime-seconds: 4
+        orb-hit-radius: 0.6
+        orb-scale: 0.2
+      shards:
+        count: 3
+        min-radius: 20
+        max-radius: 50
+        min-spacing: 15
+        scale: 1.5
+        rotation-degrees-per-tick: 1
+        pickup-radius: 1.2
+        deliver-radius: 3
+        carry-height: 2.4
+        shield-radius: 3
+        limit-seconds: 45
+        stun-seconds: 5
+        vulnerable-seconds: 8
+        vulnerable-multiplier: 1.3
+        fail-max-health-ratio: 0.25
+        fail-heal-max-health: 0.01
+      clock:
+        period-seconds: 50
+        beams: 3
+        length: 20
+        height: 1
+        warning-seconds: 2
+        duration-seconds: 12
+        degrees-per-second: 30
+        hit-radius: 0.8
+        hit-interval-seconds: 0.5
+        damage: 9.6
+        true-bonus: 1
+      return:
+        period-seconds: 30
+        speed: 5
+        reflected-speed: 10
+        homing-per-tick: 0.08
+        scale: 0.8
+        launch-height: 2.6
+        hitbox-width: 1.2
+        hitbox-height: 1.2
+        melee-reach: 4
+        limit-seconds: 8
+        hit-radius: 0.6
+        queen-hit-height: 2
+        player-hit-height: 1
+        explosion-radius: 3
+        damage: 24
+        boss-max-health-damage: 0.03
+        stun-seconds: 3
+      stars:
+        period-seconds: 70
+        count: 5
+        min-radius: 15
+        max-radius: 45
+        min-spacing: 12
+        display-height: 0.6
+        scale: 0.8
+        ring-radius: 1
+        show-step-seconds: 1
+        show-repeats: 2
+        limit-seconds: 15
+        pickup-radius: 1.2
+        wrong-damage: 12
+        fail-max-health-ratio: 0.30
+        stun-seconds: 5
+      colors:
+        period-seconds: 70
+        offset-seconds: 35
+        charge-seconds: 8
+        min-radius: 4
+        max-radius: 20
+        fail-max-health-ratio: 0.35
+        player-ring-radius: 1
+    mob: HW_NightQueen
+    name: 宵闇の女王
+    short: 女王
+    entity: EVOKER
+    center:
+    - 0.5
+    - 65
+    - -85.5
+    cleanup:
+    - HW_NightQueen
+    - HW_Queen*

@@ -1,0 +1,131 @@
+name: HwBossArena
+version: 0.1.0
+main: jp.chiikawa.hwbossarena.HwBossArena
+api-version: '1.21'
+depend: [MythicMobs]
+softdepend: [MMOItems, Skript]
+commands:
+  hwsilent:
+    description: Internal silent API command bridge
+    permission: hwbossarena.admin
+  hwboss:
+    description: ボス討伐のタイムランキング
+    usage: /hwboss ranking
+  start:
+    description: 呼び鈴を鳴らした人が、待ち時間を飛ばして今すぐボス戦を始める
+    usage: /start
+  practice:
+    description: 呼び鈴を鳴らした人が、今回の戦闘を練習モードにする
+    usage: /practice <on|off>
+  hwbossarena:
+    usage: /hwbossarena <reload|get path|testmode on|off|status>
+    permission: hwbossarena.admin
+  hwbosstuning:
+    usage: /hwbosstuning <hp|autopick|wait|mark> <boss> <uuid> [argument]
+  hwqueenmirror:
+    usage: /hwqueenmirror <on uuid|off>
+  hwqueencast:
+    usage: /hwqueencast start <uuid>
+  hwkingask:
+    usage: /hwkingask <player>
+  hwkingcountdown:
+    usage: /hwkingcountdown <player>
+  hwkingcountdownreset:
+    usage: /hwkingcountdownreset
+  hwkingstate:
+    usage: /hwkingstate <start|alive|end> [uuid]
+  hwkingslain:
+    usage: /hwkingslain
+  hwkingtarget:
+    usage: /hwkingtarget <uuid>
+  hwkinglock:
+    usage: /hwkinglock <on|off>
+  hwpartyreq:
+    usage: /hwpartyreq <player>
+  hwparty:
+    usage: /hwparty <accept|deny> <player>
+  hwktrue:
+    usage: /hwktrue <player> <number>
+  hwklog:
+    usage: /hwklog <cast|state> <text>
+    permission: op
+  hwbossask:
+    usage: /hwbossask <boss> <player>
+  hwbosscountdown:
+    usage: /hwbosscountdown <boss> <player>
+  hwbosscountdownreset:
+    usage: /hwbosscountdownreset <boss>
+  hwbossstate:
+    usage: /hwbossstate <boss> <start|alive|end> [uuid]
+  hwbossslain:
+    usage: /hwbossslain <boss>
+  hwbosstarget:
+    usage: /hwbosstarget <boss> <uuid>
+  hwbosslock:
+    usage: /hwbosslock <boss> <on|off>
+  hwbosstrue:
+    usage: /hwbosstrue <boss> <player> <number>
+  hwbosslog:
+    usage: /hwbosslog <boss> <cast|state> <text>
+    permission: op
+  hwkingchain:
+    usage: /hwkingchain
+  hwkingchainhit:
+    usage: /hwkingchainhit <uuid> <number> [mob-uuid]
+  hwkingsafe:
+    usage: /hwkingsafe
+  hwkingmidnight:
+    usage: /hwkingmidnight
+  hwkingturrets:
+    usage: /hwkingturrets <x> <z>
+  hwkturretaim:
+    usage: /hwkturretaim <uuid> [radius]
+  hwkingswap:
+    usage: /hwkingswap <uuid>
+  hwkingmark:
+    usage: /hwkingmark
+  hwkingsplit:
+    usage: /hwkingsplit <start|end> <uuid>
+  hwkingsplitdmg:
+    usage: /hwkingsplitdmg <number> [cause]
+  hwkingmeteor:
+    usage: /hwkingmeteor
+  hwkingmeteor1:
+    usage: /hwkingmeteor1 <x> <z>
+  hwkinglaser:
+    usage: /hwkinglaser <x> <z>
+  hwkingblast:
+    usage: /hwkingblast <uuid>
+  hwkingghostfire:
+    usage: /hwkingghostfire
+  hwkingshare:
+    usage: /hwkingshare
+  hwkingfissure:
+    usage: /hwkingfissure <uuid>
+  hwkingdrain:
+    usage: /hwkingdrain <uuid>
+  hwkinggrab:
+    usage: /hwkinggrab <uuid>
+  hwkingshield:
+    usage: /hwkingshield <warn|start|end> <uuid>
+  hwkinguplift:
+    usage: /hwkinguplift <uuid>
+  hwkingsouls:
+    usage: /hwkingsouls <uuid>
+  hwkinglifefield:
+    usage: /hwkinglifefield <uuid>
+  hwfield:
+    usage: /hwfield <start|end|restore|prep> [x,z;x,z;x,z]
+    permission: op
+  hwkselfrevive:
+    usage: /hwkselfrevive <text>
+  hwkingshelter:
+    usage: /hwkingshelter <text>
+  hwqueengimmick:
+    description: 女王の追加ギミック（内部コンソール専用）
+    usage: /hwqueengimmick <start|moon|sand|shard|clock|return|star|color|phase2|phase3> <uuid>
+permissions:
+  hwbossarena.admin:
+    default: op
+  op:
+    default: op
